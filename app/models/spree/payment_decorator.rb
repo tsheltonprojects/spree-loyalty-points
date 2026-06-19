@@ -3,7 +3,7 @@ Spree::Payment.class_eval do
   include Spree::LoyaltyPoints
   include Spree::Payment::LoyaltyPoints
 
-  validates :amount, numericality: { greater_than: 0 }, if: :by_loyalty_points?
+  #validates :amount, numericality: { greater_than: 0 }, if: :by_loyalty_points?
   validate :redeemable_user_balance, if: :by_loyalty_points?
   scope :state_not, ->(s) { where('state != ?', s) }
 
