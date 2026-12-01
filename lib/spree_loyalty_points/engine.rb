@@ -6,6 +6,10 @@ module SpreeLoyaltyPoints
 
     config.autoload_paths += %W(#{config.root}/lib)
 
+    # Rails 7 (Zeitwerk): the payment_methods initializer below references a model
+    # during boot, so make app/models autoloadable from the start.
+    config.autoload_once_paths += %W(#{config.root}/app/models #{config.root}/app/models/concerns)
+
     # use rspec for tests
     config.generators do |g|
       g.test_framework :rspec
